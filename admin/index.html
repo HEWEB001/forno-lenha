@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Admin — Forno & Lenha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-page">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h2>Forno & Lenha</h2>
+      <span>Painel Admin</span>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-panel="dashboard">
+        <span class="nav-icon">📊</span> Dashboard
+      </button>
+      <button class="nav-item" data-panel="restaurant">
+        <span class="nav-icon">🏪</span> Restaurante
+      </button>
+      <button class="nav-item" data-panel="hours">
+        <span class="nav-icon">🕐</span> Horários
+      </button>
+      <button class="nav-item" data-panel="menu">
+        <span class="nav-icon">📋</span> Cardápio
+      </button>
+      <button class="nav-item" data-panel="gallery">
+        <span class="nav-icon">🖼️</span> Galeria
+      </button>
+      <button class="nav-item" data-panel="contact">
+        <span class="nav-icon">📞</span> Contato
+      </button>
+      <button class="nav-item" data-panel="reservations">
+        <span class="nav-icon">📅</span> Reservas
+      </button>
+      <button class="nav-item" data-panel="texts">
+        <span class="nav-icon">✏️</span> Textos
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="../index.html" class="btn btn-secondary btn-sm" target="_blank">Ver Site</a>
+      <button class="btn btn-danger btn-sm" id="btn-logout">Sair</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-header">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Menu">☰</button>
+      <h1 id="panel-title">Dashboard</h1>
+      <div class="admin-user">
+        <span id="admin-username">Admin</span>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <!-- Dashboard -->
+      <section class="panel active" id="panel-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-icon">🍽️</span>
+            <div>
+              <span class="stat-value" id="stat-menu-items">0</span>
+              <span class="stat-label">Itens no Cardápio</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">🖼️</span>
+            <div>
+              <span class="stat-value" id="stat-gallery">0</span>
+              <span class="stat-label">Fotos na Galeria</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">📅</span>
+            <div>
+              <span class="stat-value" id="stat-reservations">0</span>
+              <span class="stat-label">Reservas Pendentes</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon" id="stat-status-icon">🟢</span>
+            <div>
+              <span class="stat-value" id="stat-status">Aberto</span>
+              <span class="stat-label">Status Atual</span>
+            </div>
+          </div>
+        </div>
+        <div class="dashboard-info">
+          <h3>Bem-vindo ao painel administrativo</h3>
+          <p>Todas as alterações feitas aqui são refletidas automaticamente no site público. Use o menu lateral para gerenciar cardápio, galeria, horários, reservas e mais.</p>
+        </div>
+      </section>
+
+      <!-- Restaurante -->
+      <section class="panel" id="panel-restaurant">
+        <form class="admin-form" id="form-restaurant">
+          <div class="form-group">
+            <label for="rest-name">Nome do Restaurante</label>
+            <input type="text" id="rest-name" required>
+          </div>
+          <div class="form-group">
+            <label for="rest-tagline">Tagline</label>
+            <input type="text" id="rest-tagline">
+          </div>
+          <div class="form-group">
+            <label for="rest-welcome">Mensagem de Boas-vindas</label>
+            <textarea id="rest-welcome" rows="3"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+          <p class="form-feedback" id="feedback-restaurant"></p>
+        </form>
+      </section>
+
+      <!-- Horários -->
+      <section class="panel" id="panel-hours">
+        <form class="admin-form" id="form-hours">
+          <h3>Períodos de Funcionamento</h3>
+          <div class="periods-list" id="periods-list"></div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-add-period">+ Adicionar Período</button>
+
+          <h3 class="mt-2">Dias da Semana</h3>
+          <div class="days-checkboxes" id="days-checkboxes"></div>
+
+          <h3 class="mt-2">Feriados e Folgas</h3>
+          <div class="holidays-list" id="holidays-list"></div>
+          <div class="form-row mt-1">
+            <div class="form-group">
+              <label for="holiday-date">Data</label>
+              <input type="date" id="holiday-date">
+            </div>
+            <div class="form-group">
+              <label for="holiday-reason">Motivo</label>
+              <input type="text" id="holiday-reason" placeholder="Ex: Natal">
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-add-holiday">Adicionar</button>
+          </div>
+
+          <button type="submit" class="btn btn-primary mt-2">Salvar Horários</button>
+          <p class="form-feedback" id="feedback-hours"></p>
+        </form>
+      </section>
+
+      <!-- Cardápio -->
+      <section class="panel" id="panel-menu">
+        <div class="panel-toolbar">
+          <select id="menu-category-select" class="select-input"></select>
+          <button class="btn btn-primary btn-sm" id="btn-add-menu-item">+ Novo Item</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="menu-table">
+            <thead>
+              <tr>
+                <th>Foto</th>
+                <th>Nome</th>
+                <th>Descrição</th>
+                <th>Preço</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="menu-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Galeria -->
+      <section class="panel" id="panel-gallery">
+        <div class="panel-toolbar">
+          <button class="btn btn-primary btn-sm" id="btn-add-gallery">+ Nova Foto</button>
+        </div>
+        <div class="admin-gallery-grid" id="admin-gallery-grid"></div>
+      </section>
+
+      <!-- Contato -->
+      <section class="panel" id="panel-contact">
+        <form class="admin-form" id="form-contact">
+          <div class="form-group">
+            <label for="contact-whatsapp">WhatsApp (número completo com DDI)</label>
+            <input type="text" id="contact-whatsapp" placeholder="5511999999999">
+          </div>
+          <div class="form-group">
+            <label for="contact-whatsapp-display">WhatsApp (exibição)</label>
+            <input type="text" id="contact-whatsapp-display" placeholder="(11) 99999-9999">
+          </div>
+          <div class="form-group">
+            <label for="contact-address">Endereço</label>
+            <input type="text" id="contact-address">
+          </div>
+          <div class="form-group">
+            <label for="contact-email">E-mail</label>
+            <input type="email" id="contact-email">
+          </div>
+          <div class="form-group">
+            <label for="contact-map">URL do Mapa (embed)</label>
+            <input type="url" id="contact-map">
+          </div>
+          <button type="submit" class="btn btn-primary">Salvar Contato</button>
+          <p class="form-feedback" id="feedback-contact"></p>
+        </form>
+      </section>
+
+      <!-- Reservas -->
+      <section class="panel" id="panel-reservations">
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="reservations-table">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Telefone</th>
+                <th>Pessoas</th>
+                <th>Data</th>
+                <th>Horário</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="reservations-table-body"></tbody>
+          </table>
+        </div>
+        <p class="empty-message" id="no-reservations">Nenhuma reserva registrada.</p>
+      </section>
+
+      <!-- Textos -->
+      <section class="panel" id="panel-texts">
+        <form class="admin-form" id="form-texts">
+          <div class="form-group">
+            <label for="text-delivery-closed">Mensagem — Pedidos Fechados</label>
+            <textarea id="text-delivery-closed" rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="text-delivery-open">Mensagem — Pedidos Abertos</label>
+            <textarea id="text-delivery-open" rows="2"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Salvar Textos</button>
+          <p class="form-feedback" id="feedback-texts"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal genérico para edição -->
+  <div class="admin-modal" id="admin-modal" aria-hidden="true">
+    <div class="admin-modal-backdrop"></div>
+    <div class="admin-modal-content">
+      <div class="admin-modal-header">
+        <h3 id="modal-title">Editar</h3>
+        <button class="admin-modal-close">&times;</button>
+      </div>
+      <div class="admin-modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="../js/services/default-data.js"></script>
+  <script src="../js/services/data-store.js"></script>
+  <script src="../js/services/auth-service.js"></script>
+  <script src="../js/services/hours-service.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

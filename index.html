@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Churrascaria e Pizzaria Forno & Lenha — O sabor autêntico da brasa e do forno a lenha.">
+  <title>Forno & Lenha — Churrascaria e Pizzaria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Botão discreto do administrador -->
+  <a href="admin/login.html" class="admin-link" title="Área administrativa" aria-label="Administrador">Administrador</a>
+
+  <!-- ========== HERO / PÁGINA INICIAL ========== -->
+  <section id="home" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-logo">
+        <span class="hero-icon">🔥</span>
+        <h1 class="hero-title" data-field="restaurant.name">Churrascaria e Pizzaria Forno & Lenha</h1>
+        <p class="hero-tagline" data-field="restaurant.tagline">O sabor autêntico da brasa e do forno a lenha</p>
+      </div>
+
+      <p class="hero-welcome" data-field="restaurant.welcomeMessage">
+        Seja bem-vindo! Preparamos cada prato com paixão, tradição e o calor da lenha.
+      </p>
+
+      <div class="hours-card">
+        <h2 class="hours-title">Horário de Funcionamento</h2>
+        <p class="hours-periods">Todos os dias: <span data-field="hours-display">11:00 às 14:00 e 18:00 às 00:00</span></p>
+
+        <ul class="days-list" id="days-list">
+          <!-- Preenchido via JS -->
+        </ul>
+      </div>
+
+      <div class="hero-buttons">
+        <button class="btn btn-primary btn-delivery" id="btn-delivery">
+          <span class="btn-icon">🛵</span>
+          Pedir Delivery / Fazer Pedido
+        </button>
+        <a href="#cardapio" class="btn btn-secondary">
+          <span class="btn-icon">📋</span>
+          Cardápio
+        </a>
+        <a href="#reservas" class="btn btn-secondary">
+          <span class="btn-icon">📅</span>
+          Reservas
+        </a>
+        <a href="#contato" class="btn btn-secondary">
+          <span class="btn-icon">📞</span>
+          Contato
+        </a>
+        <a href="#espaco" class="btn btn-secondary">
+          <span class="btn-icon">🏠</span>
+          Espaço
+        </a>
+      </div>
+
+      <div class="status-badge" id="status-badge">
+        <span class="status-dot"></span>
+        <span class="status-text">Verificando...</span>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>Explore</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- Modal Delivery Fechado -->
+  <div class="modal" id="modal-closed" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Fechar">&times;</button>
+      <div class="modal-icon">🕐</div>
+      <h3>Pedidos Fechados</h3>
+      <p id="closed-message">No momento não estamos recebendo pedidos.</p>
+      <div class="modal-hours">
+        <strong>Horário de atendimento:</strong>
+        <p id="modal-hours-text">11:00 às 14:00 e 18:00 às 00:00</p>
+        <p class="modal-tuesday">Terça-feira: fechado</p>
+      </div>
+      <button class="btn btn-secondary modal-close-btn">Entendi</button>
+    </div>
+  </div>
+
+  <!-- Modal Delivery Aberto -->
+  <div class="modal" id="modal-delivery" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Fechar">&times;</button>
+      <div class="modal-icon">🛵</div>
+      <h3>Fazer Pedido</h3>
+      <p>Faça seu pedido pelo WhatsApp e receba em casa!</p>
+      <a href="#" class="btn btn-whatsapp" id="whatsapp-order-link" target="_blank" rel="noopener">
+        Pedir pelo WhatsApp
+      </a>
+      <button class="btn btn-secondary modal-close-btn">Fechar</button>
+    </div>
+  </div>
+
+  <!-- ========== CARDÁPIO ========== -->
+  <section id="cardapio" class="section section-menu">
+    <div class="container">
+      <header class="section-header">
+        <span class="section-label">Nosso Cardápio</span>
+        <h2 class="section-title">Sabores da Brasa & Forno</h2>
+        <p class="section-subtitle">Pratos preparados com ingredientes selecionados e muito carinho</p>
+      </header>
+
+      <nav class="menu-tabs" id="menu-tabs" role="tablist">
+        <!-- Preenchido via JS -->
+      </nav>
+
+      <div class="menu-grid" id="menu-grid">
+        <!-- Preenchido via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ESPAÇO ========== -->
+  <section id="espaco" class="section section-gallery">
+    <div class="container">
+      <header class="section-header">
+        <span class="section-label">Conheça</span>
+        <h2 class="section-title">Nosso Espaço</h2>
+        <p class="section-subtitle">Ambiente acolhedor para momentos especiais</p>
+      </header>
+
+      <div class="gallery-grid" id="gallery-grid">
+        <!-- Preenchido via JS -->
+      </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <button class="lightbox-close" aria-label="Fechar">&times;</button>
+      <img src="" alt="" class="lightbox-image" id="lightbox-image">
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </section>
+
+  <!-- ========== RESERVAS ========== -->
+  <section id="reservas" class="section section-reservations">
+    <div class="container">
+      <header class="section-header">
+        <span class="section-label">Reserve</span>
+        <h2 class="section-title">Faça sua Reserva</h2>
+        <p class="section-subtitle">Garanta sua mesa e desfrute de uma experiência única</p>
+      </header>
+
+      <form class="reservation-form" id="reservation-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="res-name">Nome completo</label>
+            <input type="text" id="res-name" name="name" required placeholder="Seu nome">
+          </div>
+          <div class="form-group">
+            <label for="res-phone">Telefone</label>
+            <input type="tel" id="res-phone" name="phone" required placeholder="(11) 99999-9999">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="res-guests">Quantidade de pessoas</label>
+            <input type="number" id="res-guests" name="guests" required min="1" max="30" placeholder="2">
+          </div>
+          <div class="form-group">
+            <label for="res-date">Data</label>
+            <input type="date" id="res-date" name="date" required>
+          </div>
+          <div class="form-group">
+            <label for="res-time">Horário desejado</label>
+            <input type="time" id="res-time" name="time" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Confirmar Reserva</button>
+        <p class="form-message" id="reservation-message"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ========== CONTATO ========== -->
+  <section id="contato" class="section section-contact">
+    <div class="container">
+      <header class="section-header">
+        <span class="section-label">Fale Conosco</span>
+        <h2 class="section-title">Contato</h2>
+        <p class="section-subtitle">Estamos prontos para atendê-lo</p>
+      </header>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item">
+            <span class="contact-icon">📱</span>
+            <div>
+              <h3>WhatsApp</h3>
+              <a href="#" id="contact-whatsapp" target="_blank" rel="noopener" data-field="contact.whatsappDisplay">(11) 99999-9999</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">📍</span>
+            <div>
+              <h3>Endereço</h3>
+              <p data-field="contact.address">Rua das Brasa, 123 — Centro, São Paulo — SP</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">🕐</span>
+            <div>
+              <h3>Horário de Funcionamento</h3>
+              <p data-field="contact-hours">Todos os dias: 11:00 às 14:00 e 18:00 às 00:00</p>
+              <p class="contact-closed-day">Terça-feira: fechado</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-map">
+          <iframe
+            id="map-iframe"
+            src=""
+            width="100%"
+            height="100%"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Localização Forno & Lenha">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3>Forno & Lenha</h3>
+          <p>Churrascaria e Pizzaria</p>
+        </div>
+        <nav class="footer-nav">
+          <a href="#home">Início</a>
+          <a href="#cardapio">Cardápio</a>
+          <a href="#espaco">Espaço</a>
+          <a href="#reservas">Reservas</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </div>
+      <p class="footer-copy">&copy; 2026 Forno & Lenha. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/services/default-data.js"></script>
+  <script src="js/services/data-store.js"></script>
+  <script src="js/services/hours-service.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
