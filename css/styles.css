@@ -44,6 +44,7 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: clip;
 }
 
 body {
@@ -51,7 +52,6 @@ body {
   background: var(--color-bg-dark);
   color: var(--color-text);
   line-height: 1.6;
-  overflow-x: hidden;
 }
 
 img {
@@ -94,6 +94,54 @@ a:hover {
 .admin-link:hover {
   color: rgba(255, 255, 255, 0.4);
   background: rgba(255, 255, 255, 0.05);
+}
+
+/* ========== WHATSAPP FLOAT ========== */
+.whatsapp-float {
+  position: fixed;
+  left: 0;
+  bottom: 5.5rem;
+  top: auto;
+  right: auto;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.35rem;
+  padding: 0 0.85rem 0 0.65rem;
+  background: #25d366;
+  color: #fff;
+  border-radius: 0 999px 999px 0;
+  box-shadow: 2px 4px 14px rgba(0, 0, 0, 0.28);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  line-height: 1;
+  transition: background var(--transition), padding var(--transition);
+}
+
+.whatsapp-float svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex-shrink: 0;
+}
+
+.whatsapp-float span {
+  color: #fff;
+}
+
+.whatsapp-float:hover,
+.whatsapp-float:focus-visible {
+  background: #20bd5a;
+  color: #fff;
+  padding-right: 1rem;
+}
+
+.whatsapp-float:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 
 /* ========== HERO ========== */

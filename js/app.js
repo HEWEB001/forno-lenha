@@ -151,6 +151,12 @@ const App = (() => {
       orderLink.href = `https://wa.me/${data.contact.whatsapp}?text=${msg}`;
     }
 
+    const floatLink = document.getElementById('whatsapp-float');
+    if (floatLink) {
+      const msg = encodeURIComponent('Olá! Gostaria de falar com o Forno & Lenha.');
+      floatLink.href = `https://wa.me/${data.contact.whatsapp}?text=${msg}`;
+    }
+
     const mapIframe = document.getElementById('map-iframe');
     if (mapIframe && data.contact.mapEmbed) {
       mapIframe.src = data.contact.mapEmbed;
